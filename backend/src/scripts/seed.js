@@ -12,6 +12,8 @@ async function seed() {
     [User].map((M) => M.deleteMany({}))
   );
 
+
+  
   const [karim, sara] = await User.create([
     { name: "Karim El Idrissi", email: "karim.client@example.com", passwordHash: PASSWORD, role: "client" },
     { name: "Sara Benali", email: "sara.client@example.com", passwordHash: PASSWORD, role: "client" },
