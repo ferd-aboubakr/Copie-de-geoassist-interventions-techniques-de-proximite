@@ -2,6 +2,9 @@ import jwt from "jsonwebtoken";
 import { User } from "../models/user.js";
 import { ApiError } from "../errors.js";
 
+
+
+
 export async function requireAuth(req, _res, next) {
   try {
     const header = req.headers.authorization || "";
