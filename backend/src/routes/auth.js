@@ -1,6 +1,6 @@
 import { Router } from "express";
 import jwt from "jsonwebtoken";
-import { User } from "./models/User.js";
+import { User } from "../models/user.js";
 import { ApiError } from "../errors.js";
 import { requireAuth } from "../middleware/auth.js";
 

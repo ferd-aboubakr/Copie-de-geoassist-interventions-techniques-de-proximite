@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import { pointSchema } from "./geojsonPoint";
+import { pointSchema} from "./geojsonPoint.js"
 import bcrypt from 'bcrypt'
 
 const userSchema = mongoose.Schema(
@@ -11,11 +11,11 @@ const userSchema = mongoose.Schema(
         unique :true,
         lowercase: true,
         trim: true,
-        match: [[/^\S+@\S+\.\S+$/],"invalid email"]
+        match: [/^\S+@\S+\.\S+$/,"invalid email"]
 
     },
     passwordHash:{type: String, required: true, select:false},
-    role:{type: String , enum:["client", "technician"],  required:true},
+    role:{type: String , enum:["client", "technicien"],  required:true},
     isAvailable: {type: Boolean,
         default:false 
     },
@@ -28,10 +28,14 @@ const userSchema = mongoose.Schema(
 
 userSchema.pre("save", async function (next) {
 if(!this.isModified("passwordHash")) return next()
-this.passwordHash = await bcrypt.hash(this.passwordHash, 12)    
-next()
+this.passwordHash = await bcrypt.hash(this.passwordHash, 12)   
 })
 
+userSchema.methods.comparePassword = function (plain) {
+    return bcrypt.compare(plain, this.passwordHash)
+}
+
+export const User = mongoose.model("User",userSchema)
 
 
-export default userSchema
+
