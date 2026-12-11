@@ -2,7 +2,7 @@ import mongoose from "mongoose";
 
 export const pointSchema = mongoose.Schema(
     {
-    type : {type : String , enum:["Point"], required : true , default: "POINT"} ,
+    type : {type : String , enum:["Point"], required : true , default: "Point"} ,
     coordinates : {type: [Number], required: true, validate: {validator : (c) => 
         Array.isArray(c) &&
         c.length === 2 &&
